@@ -8,7 +8,9 @@ SELECT * FROM clients
 JOIN cartes_fidelite
 ON cartes_fidelite.client_id = clients.id;
 
-SELECT * FROM clients 
+SELECT clients.nom,
+COUNT(commandes.id) AS total_commandes
+FROM clients
 LEFT JOIN commandes 
 ON commandes.c_id = clients.id
 GROUP BY clients.id;
@@ -22,7 +24,7 @@ INSERT INTO commandes(
     prix,
     c_id
 )
-VALUES (18-12-2026,120,3)
+VALUES ('18-12-2026',120,3)
 
 SELECT * FROM clients 
 LEFT JOIN commandes 
