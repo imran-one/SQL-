@@ -1,21 +1,23 @@
-CREATE TABLE clients(
+
+CREATE TABLE clients (
     id INTEGER AUTO_INCREMENT PRIMARY KEY,
-    nom VARCHAR,
-    prenom VARCHAR,
-    email VARCHAR
-);
-CREATE TABLE cartes_fidelite(
-    id INTEGER AUTO_INCREMENT PRIMARY KEY,
-    nc VARCHAR UNIQUE,
-    date_creation date,
-    FOREIGN KEY client_id INTEGER 
-    REFERENCES id FROM clients
+    nom VARCHAR(100),
+    prenom VARCHAR(100),
+    email VARCHAR(150)
 );
 
-CREATE TABLE commandes(
-    id INTEGER PRIMARY KEY,
+CREATE TABLE cartes_fidelite (
+    id INTEGER AUTO_INCREMENT PRIMARY KEY,
+    nc VARCHAR(20) UNIQUE,
+    date_creation DATE,
+    client_id INTEGER,
+    FOREIGN KEY (client_id) REFERENCES clients(id)
+);
+
+CREATE TABLE commandes (
+    id INTEGER AUTO_INCREMENT PRIMARY KEY,
     date_cmd DATE,
     prix INTEGER,
-    FOREIGN KEY c_id INTEGER
-    REFERENCES id FROM clients
+    c_id INTEGER,
+    FOREIGN KEY (c_id) REFERENCES clients(id)
 );
